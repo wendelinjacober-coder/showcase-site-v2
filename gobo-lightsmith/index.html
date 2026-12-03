@@ -1,0 +1,174 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Gobo Lightsmith</title><meta name="description" content="68 procedural, animated gobo lights for Cycles and EEVEE."><style>
+@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&display=swap');
+:root{--paper:#ffffff;--ink:#000000;--grey:#6e6e6e;--hair:#e3e3e3;--fog:#f4f4f4;--accent:#1f2bff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 Jost,Futura,"Century Gothic","Avenir Next",sans-serif}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1320px;margin:0 auto;padding:0 32px}
+.top{display:flex;justify-content:space-between;align-items:baseline;padding:28px 0;font-size:15px;color:var(--grey)}
+.top a{text-decoration:none}.top a:hover{color:var(--ink)}
+.hero{padding:72px 0 40px}
+.hero h1{font-weight:300;font-size:clamp(44px,8.4vw,128px);line-height:.95;letter-spacing:-.035em;margin:0;max-width:11ch}
+.hero .lead{font-size:clamp(19px,2vw,24px);font-weight:300;max-width:38ch;margin:36px 0 0}
+.hero .sub{color:var(--grey);max-width:60ch;margin:14px 0 0}
+.renders{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin:56px 0 0}
+.sq{aspect-ratio:1/1;background:var(--fog);position:relative;overflow:hidden}
+.sq img{width:100%;height:100%;object-fit:cover;display:block}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);margin:88px 0 0}
+.facts div{padding:18px 18px 0 0}
+.facts strong{display:block;font-weight:300;font-size:44px;line-height:1;letter-spacing:-.02em}
+.facts span{color:var(--grey);font-size:15px}
+section{padding:104px 0 0}
+h2{font-weight:300;font-size:clamp(30px,3.6vw,48px);letter-spacing:-.02em;line-height:1.05;margin:0 0 12px}
+.intro{color:var(--grey);max-width:62ch;margin:0 0 36px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.how h3{font-weight:500;font-size:19px;margin:0 0 8px}
+.how p{margin:0;color:var(--grey);max-width:52ch}
+.steps{counter-reset:s;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px 24px}
+.steps li{counter-increment:s;border-top:1px solid var(--ink);padding-top:16px}
+.steps li::before{content:counter(s,decimal-leading-zero);display:block;color:var(--accent);font-size:15px;margin-bottom:6px}
+.steps p{margin:0;color:var(--grey);font-size:16px}
+.bar{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;border-bottom:1px solid var(--hair);padding:0 0 14px;margin:0 0 28px}
+.bar button{font:inherit;font-size:16px;background:none;border:0;padding:4px 0;color:var(--grey);cursor:pointer;border-bottom:2px solid transparent}
+.bar button[aria-pressed=true]{color:var(--ink);border-color:var(--accent)}
+.bar input{margin-left:auto;font:inherit;font-size:16px;border:0;border-bottom:1px solid var(--ink);padding:4px 0;width:200px;background:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:28px 16px}
+.tile{all:unset;cursor:pointer;display:block}
+.tile .sq{transition:transform .25s}
+.tile:hover .sq{transform:scale(.97)}
+.tile:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.tile .nm{display:block;margin-top:10px;font-size:16px;line-height:1.3}
+.tile .ct{display:block;color:var(--grey);font-size:14px}
+.empty{color:var(--grey);padding:40px 0}
+dialog{border:0;padding:0;max-width:1080px;width:calc(100% - 40px);background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:rgba(255,255,255,.92)}
+.dlg{display:grid;grid-template-columns:1.05fr 1fr;border:1px solid var(--ink)}
+.dlg .sq{aspect-ratio:1/1}
+.side{padding:30px 32px;max-height:min(86vh,560px);overflow:auto}
+.side h3{font-weight:300;font-size:34px;letter-spacing:-.02em;line-height:1.05;margin:0}
+.side .d{color:var(--grey);margin:8px 0 0}
+.side .eng{display:inline-block;margin-top:12px;font-size:14px;border:1px solid var(--ink);padding:1px 8px}
+.close{position:absolute;right:14px;top:10px;font:inherit;font-size:28px;font-weight:300;background:none;border:0;cursor:pointer;line-height:1}
+.ctl{margin-top:26px}
+.ctl h4{font-weight:500;font-size:16px;margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.ctl p{margin:0;color:var(--grey);font-size:16px}
+.tl{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:32px 18px}
+.tl p{margin:4px 0 0;color:var(--grey);font-size:15px}
+.tl ul{margin:8px 0 0;padding:0;list-style:none;font-size:15px;color:var(--grey)}
+.tl h3{font-weight:500;font-size:18px;margin:12px 0 0;border-top:1px solid var(--ink);padding-top:14px}
+.wide{margin:0;width:100%;display:block;border:1px solid var(--hair)}
+.looks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px 12px}.looks.two{grid-template-columns:1fr 1fr}
+.looks figure{margin:0}.looks img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:var(--fog)}
+.looks figcaption{color:var(--grey);font-size:15px;margin-top:8px}
+footer{margin:120px 0 0;border-top:1px solid var(--ink);padding:22px 0 60px;display:flex;justify-content:space-between;color:var(--grey);font-size:15px}
+@media (max-width:820px){.looks{grid-template-columns:1fr 1fr}.looks.two{grid-template-columns:1fr}.wrap{padding:0 18px}.renders{grid-template-columns:1fr 1fr}
+ .facts{grid-template-columns:1fr 1fr}.how{grid-template-columns:1fr;gap:28px}.dlg{grid-template-columns:1fr}
+ .bar input{margin-left:0;width:100%}.side{max-height:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><div class="wrap">
+<header class="top"><span>For Blender 5.0+ · Cycles and EEVEE</span><a href="../index.html">All products</a></header>
+
+<div class="hero">
+  <h1>Gobo Lightsmith</h1>
+  <p class="lead">68 procedural, animated gobo lights for Cycles and EEVEE.</p>
+  <p class="sub">Windows, blinds, palm leaves, pool caustics, clouds, rain, lasers and stained glass, projected through a spot light. Every gobo is built from nodes: sharp at any distance, tiny on disk and fully adjustable.</p>
+  <div class="renders">
+    <div class="sq"><img src="img/big/window.jpg" alt="Window + Tree gobo on a still life"></div>
+    <div class="sq"><img src="img/animated.gif" alt="Animated gobo patterns"></div>
+  </div>
+  <div class="facts">
+    <div><strong>68</strong><span>presets</span></div>
+    <div><strong>9</strong><span>categories</span></div>
+    <div><strong>22</strong><span>pattern generators</span></div>
+    <div><strong>0</strong><span>images or videos needed</span></div>
+  </div>
+</div>
+
+<section>
+  <h2>Looks</h2>
+  <p class="intro">Rendered in Cycles with Gobo Lightsmith only: one or two gobo lights, simple shapes, no image textures.</p>
+  <div class="looks"><figure><img loading="lazy" src="img/big/window.jpg" alt="Window + Tree"><figcaption>Window + Tree</figcaption></figure><figure><img loading="lazy" src="img/big/blinds.jpg" alt="Venetian Open + Light Beams"><figcaption>Venetian Open + Light Beams</figcaption></figure><figure><img loading="lazy" src="img/big/palm.jpg" alt="Palm Fronds"><figcaption>Palm Fronds</figcaption></figure><figure><img loading="lazy" src="img/big/pool.jpg" alt="Pool Caustics"><figcaption>Pool Caustics</figcaption></figure><figure><img loading="lazy" src="img/big/stained.jpg" alt="Colored Rose Window + Light Beams"><figcaption>Colored Rose Window + Light Beams</figcaption></figure><figure><img loading="lazy" src="img/big/laser.jpg" alt="Laser Grid, two lights"><figcaption>Laser Grid, two lights</figcaption></figure><figure><img loading="lazy" src="img/big/clouds.jpg" alt="Passing Clouds over a block city"><figcaption>Passing Clouds over a block city</figcaption></figure><figure><img loading="lazy" src="img/big/disco.jpg" alt="Color Disco"><figcaption>Color Disco</figcaption></figure><figure><img loading="lazy" src="img/big/monstera.jpg" alt="Blinds + Plant"><figcaption>Blinds + Plant</figcaption></figure></div>
+</section>
+
+<section>
+  <h2>In Blender</h2>
+  <p class="intro">Everything sits in one sidebar tab: 3D Viewport › N › Gobo Lightsmith.</p>
+  <div class="looks two"><figure><img loading="lazy" src="img/big/04_One_Click.jpg" alt="The sidebar: gallery, Add Gobo Light, Live Swap"><figcaption>The sidebar: gallery, Add Gobo Light, Live Swap</figcaption></figure><figure><img loading="lazy" src="img/big/05_Layer_Your_Own.jpg" alt="Main pattern and overlay: Window × Foliage"><figcaption>Main pattern and overlay: Window × Foliage</figcaption></figure><figure><img loading="lazy" src="img/big/07_Cycles_and_EEVEE.jpg" alt="The same gobo in Cycles and EEVEE"><figcaption>The same gobo in Cycles and EEVEE</figcaption></figure><figure><img loading="lazy" src="img/big/08_Light_Beams.jpg" alt="Light Beams: a haze volume in one click"><figcaption>Light Beams: a haze volume in one click</figcaption></figure></div>
+</section>
+
+<section>
+  <h2>How it works</h2>
+  <p class="intro">A gobo is a card in front of the light that casts the shadow pattern. The card is invisible to the camera, so you only see the light and its pattern.</p>
+  <div class="how">
+    <div><h3>Pattern and Overlay</h3><p>Every setting of the main pattern: columns, rows, mullion, frame, arch and perspective skew of a window; slats, opening and bend of blinds; leaf cover, leaf size, branches and wind of a tree. A second layer can be multiplied on top, for example a tree behind a window or rain on glass. This is how you build your own gobos.</p></div>
+    <div><h3>Animation</h3><p>Time Speed and Time Offset move wind in leaves, caustics, clouds, smoke, rain, fans, lasers, disco and pulses along the timeline. No video files are used. Speed 0 freezes the pattern.</p></div>
+    <div><h3>Cycles and EEVEE</h3><p>Cycles gives full quality, including colored light from stained glass and half shadows. EEVEE switches the gobo to a crisp mask automatically, because partly transparent shadows would look grainy there. Use Shadow Softness with Soft Shadows in EEVEE (Jitter) for soft edges.</p></div>
+    <div><h3>Light Beams</h3><p>A volume box around the scene makes the gobo rays visible. A Density slider controls how strong the beams look.</p></div>
+  </div>
+</section>
+
+<section>
+  <h2>Quick start</h2>
+  <p class="intro">Open the 3D Viewport, press N and choose the tab Gobo Lightsmith.</p>
+  <ol class="steps">
+    <li><p>Select the object you want to light. Otherwise the gobo aims at the 3D Cursor.</p></li>
+    <li><p>Pick a category, click the big preview and choose a gobo.</p></li>
+    <li><p>Press Add Gobo Light. A spot light with its gobo card appears, aimed at your target.</p></li>
+    <li><p>With Live Swap on, every click in the gallery changes the selected gobo light.</p></li>
+    <li><p>Move and rotate the light like any other light. The gobo card follows it.</p></li>
+  </ol>
+</section>
+
+<section>
+  <h2>68 presets</h2>
+  <p class="intro">Click a preset for its category and name. Use the categories or the search to narrow the list.</p>
+  <div class="bar" id="bar"><input id="q" type="search" placeholder="Search presets" aria-label="Search presets"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <h2>All presets at a glance</h2>
+  <p class="intro">Every preset in one sheet, grouped by category.</p>
+  <img class="wide" src="img/all-presets.jpg" alt="All 68 Gobo Lightsmith presets">
+</section>
+
+<section>
+  <h2>Panels</h2>
+  <div class="tl">
+    <div><h3>Light</h3><p>Power, Color, Projection Size (cone), Edge Falloff, Shadow Softness, Aim at 3D Cursor and Random Variation.</p></div>
+    <div><h3>Pattern</h3><p>Every setting of the main pattern, Blur (pre-blur) per layer, Seed for a new variation, Change Main Pattern to any of the 22 generators, and Overlay for a second layer.</p></div>
+    <div><h3>Projection &amp; Shadow</h3><p>Pattern Size, Rotation, Offset X and Y, Shadow Strength, Invert and Glass Tint.</p></div>
+    <div><h3>Animation</h3><p>Time Speed and Time Offset. Speed 0 freezes the pattern.</p></div>
+  </div>
+</section>
+
+<footer><span>Blender 5.0+ · tested in 5.3 · GPL-3.0-or-later</span><span>© 2026 Jacober Design</span></footer>
+</div>
+
+<dialog id="dlg"><div class="dlg"><div class="sq pic"></div><div class="side"></div></div><button class="close" onclick="this.closest('dialog').close()" aria-label="Close">×</button></dialog>
+
+<script type="application/json" id="data">{"items":[{"id":"win_3x3","name":"Window 3x3","cat":"Windows"},{"id":"win_2x2","name":"Window 2x2","cat":"Windows"},{"id":"win_5x5","name":"Window 5x5 Grid","cat":"Windows"},{"id":"win_french","name":"French Doors","cat":"Windows"},{"id":"win_wide","name":"Wide Window 4x2","cat":"Windows"},{"id":"win_pair","name":"Two Windows","cat":"Windows"},{"id":"win_triple","name":"Three Tall Windows","cat":"Windows"},{"id":"win_arch","name":"Arched Window","cat":"Windows"},{"id":"win_church","name":"Church Arches","cat":"Windows"},{"id":"win_slant","name":"Low Sun Slant","cat":"Windows"},{"id":"win_porthole","name":"Porthole","cat":"Windows"},{"id":"win_rose","name":"Rose Window","cat":"Windows"},{"id":"bl_venetian","name":"Venetian Open","cat":"Blinds & Shutters"},{"id":"bl_half","name":"Venetian Half Closed","cat":"Blinds & Shutters"},{"id":"bl_vertical","name":"Vertical Blinds","cat":"Blinds & Shutters"},{"id":"bl_bent","name":"Curved Blinds","cat":"Blinds & Shutters"},{"id":"bl_broken","name":"Broken Blinds","cat":"Blinds & Shutters"},{"id":"bl_fine","name":"Fine Blinds","cat":"Blinds & Shutters"},{"id":"bl_shutter2","name":"Shutters 2 Panels","cat":"Blinds & Shutters"},{"id":"bl_shutter4","name":"Shutters 4 Panels","cat":"Blinds & Shutters"},{"id":"fo_dappled","name":"Dappled Tree","cat":"Leaves & Trees"},{"id":"fo_dense","name":"Dense Canopy","cat":"Leaves & Trees"},{"id":"fo_sparse","name":"Sparse Leaves","cat":"Leaves & Trees"},{"id":"fo_branches","name":"Tree with Branches","cat":"Leaves & Trees"},{"id":"fo_palm","name":"Palm Fronds","cat":"Leaves & Trees"},{"id":"fo_palm_top","name":"Palm From Above","cat":"Leaves & Trees"},{"id":"fo_palm_two","name":"Two Palms","cat":"Leaves & Trees"},{"id":"fo_monstera","name":"Big Leaves","cat":"Leaves & Trees"},{"id":"fo_winter","name":"Winter Branches","cat":"Leaves & Trees"},{"id":"fo_fern","name":"Fern Sprigs","cat":"Leaves & Trees"},{"id":"co_win_tree","name":"Window + Tree","cat":"Window + Nature"},{"id":"co_blinds_plant","name":"Blinds + Plant","cat":"Window + Nature"},{"id":"co_win_palm","name":"Window + Palm","cat":"Window + Nature"},{"id":"co_arch_leaves","name":"Arch + Big Leaves","cat":"Window + Nature"},{"id":"co_shutter_branch","name":"Shutters + Branches","cat":"Window + Nature"},{"id":"co_win_rain","name":"Window + Rain","cat":"Window + Nature"},{"id":"wa_pool","name":"Pool Caustics","cat":"Water & Caustics"},{"id":"wa_slow","name":"Slow Caustics","cat":"Water & Caustics"},{"id":"wa_fine","name":"Fine Caustics","cat":"Water & Caustics"},{"id":"wa_ripples","name":"Water Ripples","cat":"Water & Caustics"},{"id":"wa_aquarium","name":"Aquarium","cat":"Water & Caustics"},{"id":"at_clouds","name":"Passing Clouds","cat":"Clouds, Smoke & Rain"},{"id":"at_storm","name":"Storm Clouds","cat":"Clouds, Smoke & Rain"},{"id":"at_smoke","name":"Rising Smoke","cat":"Clouds, Smoke & Rain"},{"id":"at_rain","name":"Rain on Glass","cat":"Clouds, Smoke & Rain"},{"id":"at_haze_win","name":"Hazy Window","cat":"Clouds, Smoke & Rain"},{"id":"pa_star","name":"Star Lattice","cat":"Lattice & Fences"},{"id":"pa_diamond","name":"Diamond Lattice","cat":"Lattice & Fences"},{"id":"pa_quatre","name":"Quatrefoil Screen","cat":"Lattice & Fences"},{"id":"pa_chain","name":"Chain-Link Fence","cat":"Lattice & Fences"},{"id":"pa_bars","name":"Prison Bars","cat":"Lattice & Fences"},{"id":"pa_perforated","name":"Perforated Metal","cat":"Lattice & Fences"},{"id":"st_laser_grid","name":"Laser Grid","cat":"Stage, Laser & FX"},{"id":"st_laser_lines","name":"Scrolling Lasers","cat":"Stage, Laser & FX"},{"id":"st_warp_grid","name":"Warped Grid","cat":"Stage, Laser & FX"},{"id":"st_dots","name":"Stage Dots","cat":"Stage, Laser & FX"},{"id":"st_stars","name":"Star Gobo","cat":"Stage, Laser & FX"},{"id":"st_disco","name":"Disco Sparkles","cat":"Stage, Laser & FX"},{"id":"st_rings","name":"Pulse Rings","cat":"Stage, Laser & FX"},{"id":"st_hex","name":"Hexagon Tunnel","cat":"Stage, Laser & FX"},{"id":"st_fan","name":"Spinning Fan","cat":"Stage, Laser & FX"},{"id":"st_sign","name":"Sign Letters","cat":"Stage, Laser & FX"},{"id":"cl_stained","name":"Stained Glass","cat":"Colored Light"},{"id":"cl_stained_fine","name":"Stained Glass Fine","cat":"Colored Light"},{"id":"cl_rose","name":"Colored Rose Window","cat":"Colored Light"},{"id":"cl_neon_blinds","name":"Neon Blinds","cat":"Colored Light"},{"id":"cl_sunset_win","name":"Sunset Window","cat":"Colored Light"},{"id":"cl_disco_color","name":"Color Disco","cat":"Colored Light"}]}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const grid=document.getElementById('grid'),bar=document.getElementById('bar'),q=document.getElementById('q');
+let cat='All';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const img=(id,alt)=>`<img loading="lazy" src="img/presets/${id}.jpg" alt="${esc(alt)}">`;
+function cats(){const c=['All',...new Set(D.items.map(m=>m.cat))];
+ bar.querySelectorAll('button').forEach(b=>b.remove());
+ c.forEach(n=>{const b=document.createElement('button');b.textContent=n;b.setAttribute('aria-pressed',n===cat);
+  b.onclick=()=>{cat=n;cats();draw()};bar.insertBefore(b,q)})}
+function draw(){const t=q.value.toLowerCase().trim();
+ const list=D.items.filter(m=>(cat==='All'||m.cat===cat)&&(!t||(m.name+' '+m.cat).toLowerCase().includes(t)));
+ grid.innerHTML=list.length?list.map(m=>`<button class="tile" data-id="${m.id}"><div class="sq">${img(m.id,m.name)}</div><span class="nm">${esc(m.name)}</span><span class="ct">${esc(m.cat)}</span></button>`).join(''):'<p class="empty">Nothing matches. Try another word or pick All.</p>';
+ grid.querySelectorAll('.tile').forEach(b=>b.onclick=()=>open_(D.items.find(m=>m.id===b.dataset.id)))}
+function open_(m){const dl=document.getElementById('dlg');
+ dl.querySelector('.side').innerHTML=`<h3>${esc(m.name)}</h3><p class="d">Category: ${esc(m.cat)}</p><span class="eng">Cycles and EEVEE</span>
+  <div class="ctl"><h4>Use it</h4><p>Select the object to light, pick this preset in the Gobo Lightsmith gallery and press Add Gobo Light. Then adjust Projection Size, Shadow Softness and Pattern Size in the panels.</p></div>`;
+ dl.querySelector('.pic').innerHTML=img(m.id,m.name);
+ dl.showModal()}
+document.getElementById('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')e.target.close()});
+q.oninput=draw;cats();draw();
+</script></body></html>
